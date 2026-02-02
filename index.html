@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f7c6d9;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 5vw;
+      border-radius: 2vw;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 0.4vw 1vw rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    h1 {
+      font-size: 5vw;
+      margin-bottom: 5vw;
+    }
+
+    .buttons {
+      position: relative;
+      height: 12vw;
+    }
+
+    button {
+      padding: 1vw 3vw;
+      border-radius: 2vw;
+      border: none;
+      font-size: 4vw;
+      cursor: pointer;
+      position: absolute;
+      transition: left 0.05s ease, top 0.05s ease;
+    }
+
+    #yes {
+      background: #ff4d88;
+      color: white;
+      left: 5%;
+      top: 0;
+      position: relative;
+    }
+
+    #no {
+      background: #e0e0e0;
+      left: 50%;
+      top: 0;
+    }
+
+    .hint {
+      font-size: 3vw;
+      color: #666;
+      margin-top: 3vw;
+    }
+
+    @media (max-width: 400px) {
+      h1 { font-size: 6vw; }
+      button { font-size: 5vw; padding: 2vw 4vw; }
+      .hint { font-size: 4vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Will you be my valentine?</h1>
+    <div class="buttons">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+    <div class="hint">"No" seems a bit shy</div>
+  </div>
+
+  <script>
+    const noButton = document.getElementById("no");
+    const buttonsBox = document.querySelector(".buttons");
+
+    function moveNoButton() {
+      const boxWidth = buttonsBox.clientWidth;
+      const boxHeight = buttonsBox.clientHeight;
+      const btnWidth = noButton.offsetWidth;
+      const btnHeight = noButton.offsetHeight;
+
+      const maxDistance = boxWidth * 0.3 + Math.random() * boxWidth * 0.2; // proporzionale alla card
+      const angle = Math.random() * 2 * Math.PI;
+
+      let newX = parseFloat(noButton.style.left || boxWidth / 2) + Math.cos(angle) * maxDistance;
+      let newY = parseFloat(noButton.style.top || 0) + Math.sin(angle) * maxDistance;
+
+      newX = Math.max(0, Math.min(newX, boxWidth - btnWidth));
+      newY = Math.max(0, Math.min(newY, boxHeight - btnHeight));
+
+      noButton.style.left = newX + "px";
+      noButton.style.top = newY + "px";
+    }
+
+    let moving = true;
+    function loop() {
+      if (moving) {
+        moveNoButton();
+        requestAnimationFrame(loop);
+      }
+    }
+    loop();
+
+    document.getElementById("yes").addEventListener("click", () => {
+      moving = false;
+      noButton.style.display = "none";
+      document.querySelector("h1").innerText = "Good girl!";
+    });
+
+    // Aggiorna le dimensioni se ridimensioni la finestra
+    window.addEventListener("resize", () => {
+      noButton.style.left = buttonsBox.clientWidth / 2 + "px";
+      noButton.style.top = "0px";
+    });
+  </script>
+</body>
+</html>
